@@ -30,6 +30,8 @@ export type Task = {
   created_by: number | null;
   due_date: string | null;
   priority: "low" | "medium" | "high";
+  is_completed: boolean;
+  labels: number[];
   position: number;
   created_at: string;
   updated_at: string;

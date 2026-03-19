@@ -39,6 +39,18 @@ services:
       - redis
       - backend
 
+  celery-beat:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+    command: celery -A config beat -l info
+    depends_on:
+      - db
+      - redis
+      - backend
+
   frontend:
     build: ./frontend
     env_file:

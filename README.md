@@ -32,6 +32,14 @@ Production-ready full-stack project with Django REST API + Next.js frontend.
 - Logging configuration for structured console logs
 - Frontend auth flow, protected dashboard, create workspace/board
 - Board page with basic drag-and-drop and optimistic UI task updates
+- Workspace invites with role assignment and acceptance flow
+- Labels for task categorization
+- Activity log feed for auditability
+- Health/readiness endpoints (`/health`, `/ready`)
+- Request ID middleware + structured logs
+- API throttling for auth and general traffic
+- CI pipeline for backend/frontend checks
+- Backend automated API tests (pytest)
 
 ## Environment Setup
 
@@ -69,7 +77,7 @@ docker compose up --build
 
 What it does:
 - Builds backend/frontend images.
-- Starts Postgres, Redis, Django API, Celery worker, and Next.js app.
+- Starts Postgres, Redis, Django API, Celery worker, Celery Beat scheduler, and Next.js app.
 
 ### 2. Access apps
 
@@ -123,6 +131,7 @@ npm run dev
   - `POST /api/auth/register/`
   - `POST /api/auth/login/`
   - `POST /api/auth/refresh/`
+  - Same routes available under `/api/v1/auth/*`
 
 ## Frontend Routes
 
@@ -144,6 +153,14 @@ npm run dev
 - `/api/columns/`
 - `/api/tasks/`
 - `/api/comments/`
+- `/api/labels/`
+- `/api/invites/`
+- `/api/activity-logs/`
+
+## Health Endpoints
+
+- `GET /health/` basic process liveness
+- `GET /ready/` dependency readiness (database + cache)
 
 ## Filtering, Ordering, Pagination
 
@@ -165,3 +182,15 @@ Examples:
   - Manage boards and columns inside the workspace
 - Member:
   - View workspace data and manage tasks/comments where they are a workspace member
+
+## Testing
+
+Command:
+
+```bash
+cd backend
+pytest
+```
+
+What it does:
+- Runs backend API tests for auth, role permissions, invite acceptance, and activity log creation.

@@ -60,6 +60,8 @@ export default function BoardDetailPage() {
       created_by: null,
       due_date: null,
       priority: "medium",
+      is_completed: false,
+      labels: [],
       position: (tasksByColumn[newTaskColumn]?.length || 0) + 1,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
